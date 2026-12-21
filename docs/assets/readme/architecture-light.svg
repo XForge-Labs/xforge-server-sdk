@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 270" width="1120" height="270" role="img" aria-labelledby="arch-srv-title">
+  <title id="arch-srv-title">xforge-server-sdk Gateway Architecture</title>
+  <style>
+    @keyframes flowDashS { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+    .flow { stroke-dasharray: 5 7; animation: flowDashS 2s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { .flow { animation: none !important; } }
+  </style>
+  <rect x="2" y="2" width="1116" height="266" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
+  <text x="28" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Server-Side Gateway Verification &amp; Origin Protection (xforge-server-sdk)</text>
+
+  
+  <g transform="translate(28, 66)">
+    <rect x="0" y="0" width="280" height="128" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4" />
+    <rect x="0" y="0" width="4" height="128" rx="2" fill="#475569" />
+    <rect x="16" y="14" width="111" height="20" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+    <text x="24" y="27.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#475569">UNTRUSTED EDGE</text>
+    <text x="16" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Client Application</text>
+    <text x="16" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">Browser / Desktop (xforge-client-sdk)</text>
+    <text x="16" y="98" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0369A1">Origin + X-XForge-Publishable-Key</text>
+  </g>
+  
+  <g transform="translate(406, 66)">
+    <rect x="0" y="0" width="308" height="128" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4" />
+    <rect x="0" y="0" width="4" height="128" rx="2" fill="#059669" />
+    <rect x="16" y="14" width="138" height="20" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+    <text x="24" y="27.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#059669">XForgeServerClient</text>
+    <text x="16" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Your Backend Gateway</text>
+    <text x="16" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">createExpressMiddleware / Fetch</text>
+    <text x="16" y="98" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0369A1">Verifies Ed25519 Token + LRU Cache</text>
+  </g>
+  
+  <g transform="translate(812, 66)">
+    <rect x="0" y="0" width="280" height="128" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4" />
+    <rect x="0" y="0" width="4" height="128" rx="2" fill="#0284C7" />
+    <rect x="16" y="14" width="104" height="20" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+    <text x="24" y="27.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0284C7">UPSTREAM CORE</text>
+    <text x="16" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Licensing API Authority</text>
+    <text x="16" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">POST /api/v1/license/{activate,verify}</text>
+    <text x="16" y="98" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0369A1">Bearer Secret Key (Server Env Only)</text>
+  </g>
+
+  <line x1="308" y1="120" x2="406" y2="120" stroke="#0284C7" stroke-width="2" class="flow" />
+  <text x="357" y="109" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#475569">HTTPS / Origin</text>
+
+  <line x1="714" y1="120" x2="812" y2="120" stroke="#059669" stroke-width="2" class="flow" />
+  <text x="763" y="109" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#475569">Secret Key</text>
+
+  <line x1="812" y1="146" x2="714" y2="146" stroke="#0284C7" stroke-width="1.5" stroke-dasharray="4 4" />
+  <text x="763" y="164" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#0369A1">Ed25519 Token</text>
+
+  <text x="28" y="236" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#475569">Fail-closed semantics: tampered tokens, mismatched product IDs, and upstream failures always return approved: false.</text>
+</svg>

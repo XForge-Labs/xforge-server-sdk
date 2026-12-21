@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-labelledby="banner-title banner-desc">
+  <title id="banner-title">xforge-server-sdk — XForge Labs</title>
+  <desc id="banner-desc">Server-side license verification, Ed25519 signature checks, and gateway middleware.</desc>
+  <defs>
+    <pattern id="dots-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#21262D" />
+    </pattern>
+    <linearGradient id="accentGrad-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <linearGradient id="borderSheen-dark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#30363D" />
+      <stop offset="35%" stop-color="#38BDF8" stop-opacity="0.55" />
+      <stop offset="70%" stop-color="#34D399" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#30363D" />
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes pulseRing {
+      0%, 100% { opacity: 0.35; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.06); }
+    }
+    @keyframes flowDash {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
+    }
+    .pulse-node { transform-origin: 108px 120px; animation: pulseRing 3.6s ease-in-out infinite; }
+    .trace-line { stroke-dasharray: 5 7; animation: flowDash 2.8s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-node, .trace-line { animation: none !important; }
+    }
+  </style>
+
+  <!-- Canvas -->
+  <rect x="4" y="4" width="1192" height="232" rx="16" fill="#0D1117" stroke="url(#borderSheen-dark)" stroke-width="1.5" />
+  <rect x="12" y="12" width="1176" height="216" rx="12" fill="url(#dots-dark)" opacity="0.55" />
+
+  <!-- Subtle Top-Right Lattice Architecture Accent -->
+  <g opacity="0.65">
+    <path d="M960 48 L1038 48 L1088 94 L1152 94" fill="none" stroke="#30363D" stroke-width="1.5" />
+    <path d="M988 138 L1052 138 L1088 114" fill="none" stroke="#30363D" stroke-width="1.5" />
+    <path d="M960 48 L1038 48 L1088 94 L1152 94" fill="none" stroke="#38BDF8" stroke-width="1.5" class="trace-line" />
+    <circle cx="960" cy="48" r="4" fill="#161B22" stroke="#38BDF8" stroke-width="1.5" />
+    <circle cx="988" cy="138" r="4" fill="#161B22" stroke="#484F58" stroke-width="1.5" />
+    <circle cx="1088" cy="94" r="5" fill="#161B22" stroke="#38BDF8" stroke-width="1.8" />
+    <circle cx="1088" cy="114" r="4" fill="#161B22" stroke="#484F58" stroke-width="1.5" />
+    <circle cx="1152" cy="94" r="5.5" fill="#34D399" />
+  </g>
+
+  <!-- Shield Emblem -->
+  <g>
+    <rect x="52" y="64" width="112" height="112" rx="22" fill="#161B22" stroke="#30363D" stroke-width="1.5" />
+    <circle cx="108" cy="120" r="40" fill="none" stroke="#38BDF8" stroke-width="1.2" opacity="0.3" class="pulse-node" />
+    <path d="M108 82 L140 95 V121 C140 142 126.5 156 108 162 C89.5 156 76 142 76 121 V95 Z" fill="#0C2D48" stroke="url(#accentGrad-dark)" stroke-width="2.2" />
+    <path d="M96 121 L104.5 129.5 L121 111" fill="none" stroke="#34D399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Header Labels -->
+  <g>
+    <rect x="188" y="54" width="196.8" height="22" rx="6" fill="#0C2D48" />
+    <text x="200" y="68.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.8" fill="#7DD3FC">XFORGE LABS · SERVER SDK</text>
+
+    <text x="188" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="-0.6" fill="#F0F6FC">xforge-server-sdk</text>
+    <text x="188" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#8B949E">Server-side license verification, Ed25519 signature checks, and gateway middleware.</text>
+  </g>
+
+  <!-- Technical Spec Pills -->
+  
+      <g transform="translate(188.0, 174)">
+        <rect x="0" y="0" width="67.2" height="24" rx="12" fill="#11161D" stroke="#30363D" stroke-width="1" />
+        <text x="33.6" y="15.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#8B949E">v1.0.0</text>
+      </g>
+      <g transform="translate(265.2, 174)">
+        <rect x="0" y="0" width="96.0" height="24" rx="12" fill="#11161D" stroke="#30363D" stroke-width="1" />
+        <text x="48.0" y="15.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#8B949E">Node &gt;= 20</text>
+      </g>
+      <g transform="translate(371.2, 174)">
+        <rect x="0" y="0" width="88.8" height="24" rx="12" fill="#11161D" stroke="#30363D" stroke-width="1" />
+        <text x="44.4" y="15.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#8B949E">ESM &amp; CJS</text>
+      </g>
+      <g transform="translate(470.0, 174)">
+        <rect x="0" y="0" width="74.4" height="24" rx="12" fill="#11161D" stroke="#30363D" stroke-width="1" />
+        <text x="37.2" y="15.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#8B949E">Ed25519</text>
+      </g>
+      <g transform="translate(554.4, 174)">
+        <rect x="0" y="0" width="146.4" height="24" rx="12" fill="#11161D" stroke="#30363D" stroke-width="1" />
+        <text x="73.2" y="15.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#8B949E">Zero Runtime Deps</text>
+      </g>
+      <g transform="translate(710.8, 174)">
+        <rect x="0" y="0" width="103.2" height="24" rx="12" fill="#11161D" stroke="#30363D" stroke-width="1" />
+        <text x="51.6" y="15.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#8B949E">MIT License</text>
+      </g>
+</svg>
