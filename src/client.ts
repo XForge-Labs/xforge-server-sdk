@@ -534,7 +534,7 @@ export class XForgeServerClient {
     }
 
     if (collected.size === 0) {
-      throw new XForgeServerError("Could not retrieve Ed25519 public key from XForge Guard Core.", {
+      throw new XForgeServerError("Could not retrieve Ed25519 public key from XForgeGuard Core.", {
         code: "PUBLIC_KEY_UNAVAILABLE",
         statusCode: 503,
       });

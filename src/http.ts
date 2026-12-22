@@ -89,7 +89,7 @@ export class CoreHttpClient {
             await this.sleep(this.computeBackoffMs(attempt));
             continue;
           }
-          throw new XForgeServerError("Non-JSON response received from XForge Guard Core API.", {
+          throw new XForgeServerError("Non-JSON response received from XForgeGuard Core API.", {
             code: "BAD_GATEWAY",
             statusCode: resp.status || 502,
             retryable: false,
@@ -102,7 +102,7 @@ export class CoreHttpClient {
         }
 
         const errCode = envelope.error?.code || (resp.status === 401 ? "UNAUTHORIZED" : "CORE_API_ERROR");
-        const errMsg = envelope.error?.message || `XForge Guard Core returned status ${resp.status}`;
+        const errMsg = envelope.error?.message || `XForgeGuard Core returned status ${resp.status}`;
         const retryAfterRaw = resp.headers.get("Retry-After");
         const retryAfterSec = retryAfterRaw ? Number.parseInt(retryAfterRaw, 10) : undefined;
         const maxForStatus = resp.status === 500 ? Math.min(1, this.maxRetries) : this.maxRetries;
@@ -137,8 +137,8 @@ export class CoreHttpClient {
         }
         throw new XForgeServerError(
           isTimeout
-            ? `XForge Guard Core request timed out after ${this.timeoutMs}ms.`
-            : "Network error while contacting XForge Guard Core API.",
+            ? `XForgeGuard Core request timed out after ${this.timeoutMs}ms.`
+            : "Network error while contacting XForgeGuard Core API.",
           {
             code: isTimeout ? "CORE_TIMEOUT" : "CORE_UNREACHABLE",
             statusCode: 503,

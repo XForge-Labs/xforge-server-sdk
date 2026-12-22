@@ -462,7 +462,7 @@ describe("xforge-server-sdk origin allowlist & middleware", () => {
     assert.equal((mwBody as { approved: boolean }).approved, true);
   });
 
-  it("supports optional live integration verification against running XForge Guard Core", async () => {
+  it("supports optional live integration verification against running XForgeGuard Core", async () => {
     const liveUrl = process.env.XFORGE_LIVE_CORE_URL;
     const liveSecret = process.env.XFORGE_LIVE_SECRET_KEY;
     const liveAppId = process.env.XFORGE_LIVE_APP_ID;

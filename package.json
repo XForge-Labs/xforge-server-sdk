@@ -1,7 +1,7 @@
 {
   "name": "xforge-server-sdk",
   "version": "1.0.0",
-  "description": "Official XForge Guard Server SDK for secure backend license activation, verification, signed response validation, and middleware enforcement.",
+  "description": "Official XForgeGuard Server SDK for secure backend license activation, verification, signed response validation, and middleware enforcement.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/cjs/index.js",

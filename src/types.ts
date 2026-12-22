@@ -1,13 +1,13 @@
 export type LicenseState = "approved" | "rejected" | "expired" | "revoked";
 
 export interface XForgeServerConfig {
-  /** Base URL of the XForge Guard Core API (e.g. "https://guard.example.com"). */
+  /** Base URL of the XForgeGuard Core API (e.g. "https://guard.example.com"). */
   coreApiUrl: string;
   /** Developer Secret API Key (kg_live_...) kept strictly on the backend. Never expose to clients. */
   secretApiKey: string;
-  /** XForge Guard Product / Application ID (UUID) owned by the developer. */
+  /** XForgeGuard Product / Application ID (UUID) owned by the developer. */
   applicationId: string;
-  /** Optional XForge Guard product slug used for plan catalog and tier eligibility checks. */
+  /** Optional XForgeGuard product slug used for plan catalog and tier eligibility checks. */
   applicationSlug?: string;
   /**
    * Allowed frontend origins for CORS & Origin validation (exact origins like

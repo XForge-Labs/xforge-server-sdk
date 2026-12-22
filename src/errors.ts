@@ -35,7 +35,7 @@ export function redactSecrets(input: string): string {
 }
 
 /**
- * Matches XForge Guard docs/api-contract.md retry contract strictly by HTTP status & error code.
+ * Matches XForgeGuard docs/api-contract.md retry contract strictly by HTTP status & error code.
  */
 export function isRetryableCoreResponse(statusCode: number, code?: string): boolean {
   if (statusCode === 429) {
